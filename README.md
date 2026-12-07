@@ -1,6 +1,6 @@
 # Ranked gene-set enrichment
 
-Prepare deterministic, complete feature rankings for gene-set enrichment and run the optional fgsea multilevel workflow against a supplied gene-set collection.
+This workflow prepares ranked gene lists for GSEA. The optional R script runs fgsea multilevel using the supplied pathway collection.
 
 ![Synthetic example](examples/output/overview.svg)
 
@@ -32,14 +32,14 @@ A differential-expression table with unique feature identifiers, log2 fold chang
 
 The optional `R/preranked_gsea.R` template requires Bioconductor fgsea. R execution is not verified here; the Python input ranking and example are tested.
 
-## Interpretation and limitations
+## Ranking the genes
 
-Do not truncate to nominally significant features before enrichment. The selected gene set universe and identifier coverage affect the result; synthetic ranking examples do not establish biological enrichment.
+The ranking includes all eligible features, not just genes with significant P values. Enrichment depends on the pathway collection and how well its gene identifiers match the input. The example is simulated.
 
-The Python example uses arbitrary identifiers and fixed random seeds; the tests check data integrity, not biological validation. The workflow is adapted from transferable analysis methods, with institution-specific code, sensitive metadata, and research datasets excluded.
+The fixed synthetic example and tests check the ranking and input tables. No unpublished data or institution-specific code is included.
 
 [Back to the computational biology portfolio](https://github.com/HarshJindia)
 
-## Development history
+## Source notes
 
-The underlying research workflow predates this public repository. Related original analysis scripts in the HPC source archive have recorded last-modified dates of **October 22, 2026**. The portable implementation, synthetic demonstration and documentation were prepared for public release on **December 2, 2026**. Git commits record the portfolio publication and refactoring rather than the dates of the original research. Archive timestamps indicate recorded source-file modification dates, not a complete version history.
+This example was adapted from earlier HPC workflows and uses public or simulated inputs. The [source history](historical-source/README.md) records the original file timestamps; Git commits record the public release.
